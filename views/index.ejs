@@ -1,11 +1,56 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách người dùng</title>
+
+    <link rel="stylesheet"
+          href="/stylesheets/style.css">
+</head>
+
+<body>
+
+    <h1>Danh sách người dùng</h1>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>age</th>
+            <th>Chức năng</th>
+        </tr>
+
+        <% ds.forEach(item => { %>
+
+        <tr>
+            <td><%= item._id %></td>
+
+            <td><%= item.name %></td>
+
+            <td><%= item.age %></td>
+
+            <td>
+                <a href="/form-update/<%= item._id %>">
+                    Update
+                </a>
+
+                ||
+
+                <a href="/form-delete/<%= item._id %>"
+                   onclick="return confirm('Bạn có chắc muốn xóa?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+        <% }) %>
+
+    </table>
+
+    <p>
+        <a href="/form-add">Thêm người dùng</a>
+    </p>
+
+</body>
 </html>

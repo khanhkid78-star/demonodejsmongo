@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm người dùng</title>
+</head>
+
+<body>
+
+    <h1>THÊM NGƯỜI DÙNG</h1>
+
+    <% if (error) { %>
+        <p style="color:red"><%= error %></p>
+    <% } %>
+
+    <form action="/add" method="POST">
+
+        <p>
+            Tên người dùng:
+            <input
+                type="text"
+                name="name"
+                value="<%= old.name %>"
+                required
+            >
+        </p>
+
+        <p>
+            Tuổi:
+            <input
+                type="number"
+                name="age"
+                value="<%= old.age %>"
+                min="0"
+                step="1"
+                required
+            >
+        </p>
+
+        <button type="submit">Thêm</button>
+
+        <a href="/">Quay lại</a>
+
+    </form>
+
+</body>
+</html>
