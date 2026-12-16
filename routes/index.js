@@ -123,4 +123,38 @@ router.get('/form-delete/:id', async function(req, res, next) {
 
 });
 
+
+router.get('/form-update/:id', async function(req, res, next) {
+
+    try {
+
+        const id = req.params.id;
+
+        
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).send('ID không hợp lệ');
+        }
+
+        
+        const user = await User.findById(id);
+
+        if (!user) {
+            return res.status(404).send('Không tìm thấy người dùng');
+        }
+
+        
+        res.render('form-update', {
+            title: 'Cập nhật người dùng',
+            user: user,
+            error: null
+        });
+
+    } catch (err) {
+
+        next(err);
+
+    }
+
+});
+
 module.exports = router;

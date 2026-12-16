@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật người dùng</title>
+</head>
+
+<body>
+
+    <h1>CẬP NHẬT NGƯỜI DÙNG</h1>
+
+    <% if (error) { %>
+        <p style="color:red"><%= error %></p>
+    <% } %>
+
+    <form action="/update/<%= user._id %>"
+          method="POST">
+
+        <p>
+            ID:
+            <input
+                type="text"
+                value="<%= user._id %>"
+                disabled
+            >
+        </p>
+
+        <p>
+            Tên người dùng:
+            <input
+                type="text"
+                name="name"
+                value="<%= user.name %>"
+                required
+            >
+        </p>
+
+        <p>
+            Tuổi:
+            <input
+                type="number"
+                name="age"
+                value="<%= user.age %>"
+                min="0"
+                step="1"
+                required
+            >
+        </p>
+
+        <button type="submit">Cập nhật</button>
+
+        <a href="/">Quay lại</a>
+
+    </form>
+
+</body>
+</html>
