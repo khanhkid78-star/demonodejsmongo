@@ -33,5 +33,63 @@ router.get('/', async function(req, res, next) {
 });
 
 
+router.get('/form-add', function(req, res) {
+
+    res.render('form-add', {
+        title: 'Thêm người dùng',
+        error: null,
+        old: {
+            name: '',
+            age: ''
+        }
+    });
+
+});
+
+
+
+router.post('/add', async function(req, res, next) {
+
+    try {
+
+        const name = (req.body.name || '').trim();
+
+        const ageText = String(req.body.age ?? '').trim();
+
+        const age = Number(ageText);
+
+        
+        if (
+            !name ||
+            ageText === '' ||
+            !Number.isInteger(age) ||
+            age < 0
+        ) {
+            return res.status(400).render('form-add', {
+                title: 'Thêm người dùng',
+                error: 'Vui lòng nhập tên và tuổi hợp lệ.',
+                old: {
+                    name: name,
+                    age: ageText
+                }
+            });
+        }
+
+        
+        await User.create({
+            name: name,
+            age: age
+        });
+
+        // Quay ve trang chu
+        res.redirect('/');
+
+    } catch (err) {
+
+        next(err);
+
+    }
+
+});
 
 module.exports = router;
