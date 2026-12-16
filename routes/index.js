@@ -92,4 +92,35 @@ router.post('/add', async function(req, res, next) {
 
 });
 
+
+
+router.get('/form-delete/:id', async function(req, res, next) {
+
+    try {
+
+        const id = req.params.id;
+
+        
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).send('ID không hợp lệ');
+        }
+
+        
+        const result = await User.findByIdAndDelete(id);
+
+        if (!result) {
+            return res.status(404).send('Không tìm thấy người dùng');
+        }
+
+        
+        res.redirect('/');
+
+    } catch (err) {
+
+        next(err);
+
+    }
+
+});
+
 module.exports = router;
