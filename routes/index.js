@@ -157,4 +157,68 @@ router.get('/form-update/:id', async function(req, res, next) {
 
 });
 
+
+router.post('/update/:id', async function(req, res, next) {
+
+    try {
+
+        const id = req.params.id;
+
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).send('ID không hợp lệ');
+        }
+
+        const name = (req.body.name || '').trim();
+
+        const ageText = String(req.body.age ?? '').trim();
+
+        const age = Number(ageText);
+
+        
+        if (
+            !name ||
+            ageText === '' ||
+            !Number.isInteger(age) ||
+            age < 0
+        ) {
+
+            return res.status(400).render('form-update', {
+                title: 'Cập nhật người dùng',
+                user: {
+                    _id: id,
+                    name: name,
+                    age: ageText
+                },
+                error: 'Vui lòng nhập tên và tuổi hợp lệ.'
+            });
+
+        }
+
+        
+        const updatedUser = await User.findByIdAndUpdate(
+            id,
+            {
+                name: name,
+                age: age
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!updatedUser) {
+            return res.status(404).send('Không tìm thấy người dùng');
+        }
+
+        res.redirect('/');
+
+    } catch (err) {
+
+        next(err);
+
+    }
+
+});
+
 module.exports = router;
